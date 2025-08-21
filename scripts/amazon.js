@@ -83,3 +83,23 @@ document.querySelectorAll('.js-add-to-cart')
       updateCartQuantity(); 
     });
   });
+
+  const ordersLink = document.querySelector('.orders-link');
+  const ordersDropdown = document.querySelector('.orders-dropdown');
+
+  ordersLink.addEventListener('mouseover', () => {
+    ordersDropdown.classList.remove('hidden');
+  });
+
+  ordersLink.addEventListener('mouseleave', () => {
+    // delay so user can move to dropdown
+    setTimeout(() => {
+      if (!ordersDropdown.matches(':hover')) {
+        ordersDropdown.classList.add('hidden');
+      }
+    }, 100);
+  });
+
+  ordersDropdown.addEventListener('mouseleave', () => {
+    ordersDropdown.classList.add('hidden');
+  });
