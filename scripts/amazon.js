@@ -103,3 +103,57 @@ document.querySelectorAll('.js-add-to-cart')
   ordersDropdown.addEventListener('mouseleave', () => {
     ordersDropdown.classList.add('hidden');
   });
+
+
+
+
+
+
+
+
+
+
+
+  
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab + '-tab').classList.add('active');
+  });
+});
+
+document.getElementById('login-form').onsubmit = async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  const res = await fetch(form.action, {
+    method: 'POST',
+    body: data
+  });
+  const result = await res.json();
+  alert(result.message);
+  if (result.success) {
+    document.querySelector('.login-signup-container').style.display = 'none';
+    document.querySelector('.main').style.display = 'block';
+  }
+};
+
+document.getElementById('signup-form').onsubmit = async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  const res = await fetch(form.action, {
+    method: 'POST',
+    body: data
+  });
+  const result = await res.json();
+  alert(result.message);
+  if (result.success) {
+    form.reset();
+    document.querySelector('[data-tab="login"]').click();
+  }
+};
+

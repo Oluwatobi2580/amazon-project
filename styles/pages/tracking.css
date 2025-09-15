@@ -1,81 +1,101 @@
 .main {
-  max-width: 850px;
-  margin-top: 90px;
-  margin-bottom: 100px;
-  padding-left: 30px;
-  padding-right: 30px;
+      max-width: 600px;
+      margin: 70px auto;
+      padding: 10px;
+    }
 
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
-  margin-left: auto;
-  margin-right: auto;
-}
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
 
-.back-to-orders-link {
-  display: inline-block;
-  margin-bottom: 30px;
-}
+    .tracking-card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 13px;
+    }
 
-.delivery-date {
-  font-size: 25px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
+    .order-header {
+      background: #f7f7f7;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-.product-info {
-  margin-bottom: 3px;
-}
+    .tracking-details-grid {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 12px;
+      padding: 12px;
+      align-items: center;
+    }
 
-.product-image {
-  max-width: 150px;
-  max-height: 150px;
-  margin-top: 25px;
-  margin-bottom: 50px;
-}
+    .product-image-container img {
+      max-width: 60px;
+      border-radius: 4px;
+    }
 
-.progress-labels-container {
-  display: flex;
-  justify-content: space-between;
-  font-size: 20px;
-  font-weight: 500;
-  margin-bottom: 15px;
-}
+    .product-info .product-name {
+      font-weight: 600;
+      margin-bottom: 3px;
+      font-size: 13px;
+    }
 
-.current-status {
-  color: rgb(6, 125, 98);
-}
+    .product-quantity {
+      color: #555;
+      font-size: 12px;
+    }
 
-@media (max-width: 575px) {
-  .progress-labels-container {
-    font-size: 16px;
-  }
-}
+    .tracking-progress {
+      grid-column: 1 / span 2;
+      margin-top: 6px;
+    }
 
-@media (max-width: 450px) {
-  .progress-labels-container {
-    flex-direction: column;
-    margin-bottom: 5px;
-  }
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      position: relative;
+      margin-top: 8px;
+    }
 
-  .progress-label {
-    margin-bottom: 3px;
-  }
-}
+    .progress-bar::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #ddd;
+      z-index: 0;
+    }
 
-.progress-bar-container {
-  height: 25px;
-  width: 100%;
+    .step {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      text-align: center;
+      color: #777;
+    }
 
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 50px;
-  overflow: hidden;
-}
+    .step::before {
+      content: "";
+      display: block;
+      width: 10px;
+      height: 10px;
+      margin: 0 auto 4px;
+      border-radius: 50%;
+      background: #ddd;
+    }
 
-.progress-bar {
-  height: 100%;
-  background-color: green;
-  border-radius: 50px;
-  width: 50%;
-}
+    .step.completed {
+      color: green;
+    }
+
+    .step.completed::before {
+      background: green;
+    }
